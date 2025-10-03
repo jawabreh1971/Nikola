@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Nikola Runtime — واجهة بسيطة v1.3</title>
+    <style>
+      body{font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;margin:24px}
+      .card{border:1px solid #ddd;border-radius:14px;padding:16px;margin-bottom:16px}
+      input,select,textarea{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc;border-radius:10px}
+      button{padding:10px 16px;border:0;border-radius:12px;cursor:pointer}
+      pre{background:#f8f8f8;padding:12px;border-radius:8px;overflow:auto}
+      .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+      @media(max-width:800px){.row{grid-template-columns:1fr}}
+      small{color:#666}
+    </style>
+  </head>
+  <body>
+    <h2>Nikola Runtime — اختبار سريع <small>v1.3</small></h2>
+
+    <div class="card">
+      <h3>API Test</h3>
+      <label>API Key</label>
+      <input id="apiKey" placeholder="أدخل المفتاح" />
+      <label>نوع العملية (kind)</label>
+      <select id="kind">
+        <option value="echo">echo</option>
+        <option value="evm">evm</option>
+      </select>
+      <label>البيانات (JSON)</label>
+      <textarea id="data" rows="6">{ "msg": "hello" }</textarea>
+      <div class="row">
+        <button id="btnSend">إرسال</button>
+        <button id="btnEvm">مثال EVM</button>
+      </div>
+      <h4>النتيجة</h4>
+      <pre id="out"></pre>
+    </div>
+
+    <div class="card">
+      <h3>منشئ المنصّات (Nikola Builder)</h3>
+      <label>API Key</label>
+      <input id="b_apiKey" placeholder="أدخل المفتاح" />
+      <div class="row">
+        <div>
+          <label>اسم المنصّة</label>
+          <input id="b_name" value="Medical Radar" />
+        </div>
+        <div>
+          <label>المكدّس (stack)</label>
+          <select id="b_stack">
+            <option value="react-static">react-static</option>
+            <option value="fastapi">fastapi</option>
+          </select>
+        </div>
+      </div>
+      <label>الصفحات (مفصولة بفاصلة)</label>
+      <input id="b_pages" value="dashboard,reports,settings" />
+      <div class="row">
+        <button id="btnBuild">توليد منصّة</button>
+        <button id="btnPresetMedical">قالب طبي</button>
+        <button id="btnPresetEng">قالب هندسي</button>
+        <button id="btnPresetMedia">قالب إعلام</button>
+      </div>
+      <h4>الناتج</h4>
+      <pre id="b_out"></pre>
+    </div>
+
+    <script src="/static/js/script.js?v=130" defer></script>
+  </body>
+</html>
